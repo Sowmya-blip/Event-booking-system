@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Event Booking{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h2>Join Us ✨</h2>
+        <p>Create your account</p>
+
+        <!-- 🔴 DUMMY FIELDS TO STOP AUTOFILL -->
+        <input type="text" style="display:none">
+        <input type="password" style="display:none">
+
+        <form method="POST" autocomplete="off">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                autocomplete="off"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                autocomplete="new-email"
+                autocorrect="off"
+                spellcheck="false"
+                required
+            >
+
+            <select name="role" class="auth-input" required>
+                <option value="" disabled selected>Select Role</option>
+                <option value="user">User</option>
+                <option value="organizer">Organizer</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create password"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit" class="auth-btn">
+                Register
+            </button>
+
+        </form>
+
+        <div class="auth-link">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 🔴 FORCE CLEAR INPUTS -->
+<script>
+    window.onload = function () {
+        document.querySelectorAll("input").forEach(input => {
+            input.value = "";
+        });
+    };
+</script>
+
+{% endblock %}

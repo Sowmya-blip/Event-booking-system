@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="typing-text">
+            LET'S ORGANIZE EVENTS WITH US <span class="heart">❤</span>
+        </h1>
+        <p class="tagline">Plan • Organize • Celebrate</p>
+    </div>
+</section>
+
+<!-- EVENTS -->
+<h2 class="section-title">Upcoming Events</h2>
+
+<div class="events-container">
+    {% for event in events %}
+    <div class="event-card">
+        <h3>{{ event[1] }}</h3>
+        <p class="desc">{{ event[2] }}</p>
+        <p><strong>Date:</strong> {{ event[3] }}</p>
+        <p><strong>Location:</strong> {{ event[4] }}</p>
+        <a href="/event/{{ event[0] }}" class="btn">View Details</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

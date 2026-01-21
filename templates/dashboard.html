@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- DASHBOARD HERO -->
+<section class="dash-hero">
+    <div class="dash-hero-overlay"></div>
+
+    <div class="dash-hero-content">
+        <h1>
+            Welcome <span>{{ user["name"] }}</span> 🎉
+        </h1>
+        <p>Discover • Book • Experience Live Events</p>
+    </div>
+</section>
+
+
+{% if user["role"]|lower == "organizer" %}
+<div class="card" style="margin-bottom:20px;">
+    <a href="/organizer/create-event" class="logout-btn">
+        ➕ Create New Event
+    </a>
+</div>
+{% endif %}
+
+
+<!-- EVENTS SECTION -->
+<section class="dash-events">
+
+    <h2 class="dash-title">🔥 Live & Upcoming Events</h2>
+
+    <div class="dash-grid">
+        {% for e in events %}
+        <div class="dash-card">
+
+            <div class="dash-card-glow"></div>
+
+            <h3>{{ e["title"] }}</h3>
+            <p class="desc">{{ e["description"] }}</p>
+
+            <div class="dash-meta">
+                <span>📅 {{ e["date"] }}</span>
+                <span>📍 {{ e["location"] }}</span>
+                <span>🎟 {{ e["seats"] }} seats</span>
+            </div>
+
+            {% if user["role"]|lower == "user" %}
+
+                {% if e["booking_id"] %}
+                    <button class="dash-btn booked">✔ Booked</button>
+
+                {% elif e["seats"] > 0 %}
+                    <form method="POST" action="/book_event/{{ e['id'] }}">
+                        <button class="dash-btn">Book Ticket</button>
+                    </form>
+
+                {% else %}
+                    <div class="sold-out">❌ Sold Out</div>
+                {% endif %}
+
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

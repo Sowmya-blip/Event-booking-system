@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="admin-dashboard">
+
+    <!-- Header -->
+    <div class="admin-header">
+        <h2>🛠 Admin Dashboard</h2>
+        <p>Manage users and approve events</p>
+    </div>
+
+    <!-- Admin Actions -->
+    <div class="admin-actions">
+        <a href="/admin/users" class="admin-action-card">
+            <span class="icon">👥</span>
+            <span>
+                <strong>Manage Users</strong>
+                <small>View & control platform users</small>
+            </span>
+        </a>
+    </div>
+
+    <!-- Event Approvals -->
+    <div class="admin-card">
+        <h3>📅 Event Approvals</h3>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for e in events %}
+                    <tr>
+                        <td>{{ e.title }}</td>
+                        <td>{{ e.date }}</td>
+
+                        <td>
+                            {% if e.status == "approved" %}
+                                <span class="status approved">✔ Approved</span>
+                            {% elif e.status == "rejected" %}
+                                <span class="status rejected">✖ Rejected</span>
+                            {% else %}
+                                <span class="status pending">⏳ Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if e.status == "pending" %}
+                                <a href="/admin/event/{{ e.id }}/approve" class="btn approve">Approve</a>
+                                <a href="/admin/event/{{ e.id }}/reject" class="btn reject">Reject</a>
+                            {% else %}
+                                <span class="dash">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

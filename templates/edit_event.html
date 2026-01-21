@@ -1,0 +1,19 @@
+<h2>Edit Event</h2>
+
+<form method="post">
+    <input name="title" value="{{ event['title'] }}" required><br><br>
+
+    <input name="description" value="{{ event['description'] }}" required><br><br>
+
+    <input name="date" value="{{ event['date'] }}" required><br><br>
+
+    <input name="location" value="{{ event['location'] }}" required><br><br>
+
+    <input name="seats" type="number" value="{{ event['seats'] }}" required><br><br>
+
+    <button>Update Event</button>
+</form>
+
+
+<br>
+<a href="/dashboard">Back to Dashboard</a>

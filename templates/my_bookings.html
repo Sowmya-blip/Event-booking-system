@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2 class="welcome-text">🎟 My Bookings</h2>
+
+    <div class="card">
+
+        {% if bookings %}
+            {% for b in bookings %}
+                <div class="event-item">
+                    <h4>{{ b["title"] }}</h4>
+
+                    <p>
+                        <b>🎫 Ticket ID:</b>
+                        <span style="color:#00ffcc; font-weight:bold;">
+                            {{ b["ticket_id"] }}
+                        </span>
+                    </p>
+
+                    <p><b>📅 Date:</b> {{ b["date"] }}</p>
+                    <p><b>📍 Location:</b> {{ b["location"] }}</p>
+                </div>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p class="no-events">You have no bookings yet.</p>
+        {% endif %}
+
+    </div>
+
+    <a href="/dashboard" class="logout-btn">⬅ Back to Dashboard</a>
+
+</div>
+
+{% endblock %}

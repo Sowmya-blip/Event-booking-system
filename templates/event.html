@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Details</title>
+</head>
+<body>
+
+{% if event %}
+    <h2>{{ event[1] }}</h2>
+
+    <p><b>Description:</b> {{ event[2] }}</p>
+    <p><b>Date:</b> {{ event[3] }}</p>
+    <p><b>Location:</b> {{ event[4] }}</p>
+    <p><b>Seats Left:</b> {{ event[6] }}</p>
+
+{% else %}
+    <h2>Welcome to your dashboard 🎉</h2>
+    <p>No event selected</p>
+{% endif %}
+
+<br>
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+</body>
+</html>

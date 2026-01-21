@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Create Event{% endblock %}
+
+{% block content %}
+
+<section class="create-event-page">
+    <div class="create-event-card">
+
+        <h2>✨ Create New Event</h2>
+        <p class="subtitle">Bring your event to life</p>
+
+        <form method="POST" action="/create_event" class="create-event-form">
+
+            <div class="form-group">
+                <label>🎤 Event Title</label>
+                <input type="text" name="title" placeholder="Enter event name" required>
+            </div>
+
+            <div class="form-group">
+                <label>📝 Description</label>
+                <textarea name="description" placeholder="Describe your event" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>📅 Date</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>📍 Location</label>
+                    <input type="text" name="location" placeholder="City / Venue" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>🎟 Seats Available</label>
+                <input type="number" name="seats" min="1" placeholder="Total seats" required>
+            </div>
+
+            <button type="submit" class="create-btn">
+                🚀 Submit Event for Approval
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

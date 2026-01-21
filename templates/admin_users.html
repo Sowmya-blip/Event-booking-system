@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Admin – Manage Users{% endblock %}
+
+{% block content %}
+
+<div class="admin-dashboard">
+
+    <!-- Header -->
+    <div class="admin-header">
+        <h2>👥 Manage Users</h2>
+        <p>View, update roles, and manage platform users</p>
+    </div>
+
+    <!-- Users Card -->
+    <div class="admin-card">
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Change Role</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+
+                        <td>
+                            <span class="role-badge {{ u.role }}">
+                                {{ u.role|capitalize }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <form method="POST" action="/admin/user/{{ u.id }}/role" class="role-form">
+                                <select name="role">
+                                    <option value="user" {% if u.role=="user" %}selected{% endif %}>User</option>
+                                    <option value="organizer" {% if u.role=="organizer" %}selected{% endif %}>Organizer</option>
+                                    <option value="admin" {% if u.role=="admin" %}selected{% endif %}>Admin</option>
+                                </select>
+                                <button type="submit" class="btn update">Update</button>
+                            </form>
+                        </td>
+
+                        <td>
+                            {% if u.id != session["user_id"] %}
+                                <a href="/admin/user/{{ u.id }}/delete"
+                                   class="btn delete"
+                                   onclick="return confirm('Delete this user?')">
+                                   🗑 Delete
+                                </a>
+                            {% else %}
+                                <span class="dash">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="/admin" class="back-btn">⬅ Back to Admin Dashboard</a>
+
+</div>
+
+{% endblock %}

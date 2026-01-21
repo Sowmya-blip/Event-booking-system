@@ -1,0 +1,1257 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+    background: url("/static/images/hero.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    padding-top: 80px;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    z-index: 1000;
+}
+
+.logo {
+    color: #ff4d88;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 8px 14px;
+    transition: 0.3s;
+}
+
+/* ✨ GLOW EFFECT */
+.navbar ul li a:hover {
+    color: #ff4d88;
+    text-shadow: 0 0 5px #ff4d88,
+                 0 0 15px #ff4d88,
+                 0 0 30px #ff4d88;
+}
+
+/* ================= HERO ================= */
+.hero {
+    height: 90vh;
+    background-image: url("/static/images/dj.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 20px;
+}
+
+/* ================= TYPING TEXT (WHITE & SMALL) ================= */
+.typing-text {
+    font-size: 40px;            /* smaller text */
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    display: inline-block;
+
+    color:white;            /* WHITE text */
+    background: none;           /* remove gradient */
+    -webkit-text-fill-color: unset;
+
+    white-space: nowrap;
+    border-right: 3px solid #ffffff; /* white cursor */
+    padding-right: 10px;
+
+    clip-path: inset(0 100% 0 0);
+    animation: reveal 3.5s steps(40, end) forwards,
+               cursor 0.8s step-end infinite;
+}
+
+/* Typing reveal */
+@keyframes reveal {
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Cursor blink */
+@keyframes cursor {
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* ================= HEART ================= */
+.heart {
+    color: #ff4d88;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+/* ================= TAGLINE ================= */
+.tagline {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #e6ccff;
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin: 60px 0 40px;
+    color: #ff9ff3;
+}
+
+
+/* ================= EVENTS ================= */
+.events-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 0 8% 80px;
+}
+
+.event-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(255,110,199,0.4);
+}
+
+.event-card h3 {
+    color: #ff6ec7;
+    margin-bottom: 10px;
+}
+
+.desc {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #e7d6ff;
+}
+/* ================= BUTTON ================= */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff6ec7, #b983ff);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(255,110,199,0.8);
+}
+
+
+/* ================= ABOUT HERO ================= */
+.about-hero {
+    height: 65vh;
+    background: url("/static/images/about-bg.jpeg") center/cover no-repeat;
+    position: relative;
+}
+
+.about-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ================= ABOUT TEXT ================= */
+.about-title {
+    font-size: 48px;
+    margin-bottom: 15px;
+    animation: fadeSlide 1.5s ease;
+}
+
+.about-subtitle {
+    font-size: 18px;
+    max-width: 700px;
+}
+
+/* ================= ABOUT CONTENT ================= */
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 60px 10%;
+    background: #f9f9f9;
+    color: #333;
+}
+
+.about-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.about-card h2 {
+    margin-bottom: 15px;
+    color: #ff4d6d;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ================= AUTH (LOGIN / REGISTER) ================= */
+
+.auth-container {
+    min-height: 100vh;
+    background: url("/static/images/dj.jpg") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    width: 380px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 77, 136, 0.6);
+    animation: fadeSlide 1.2s ease;
+}
+
+.auth-card h2 {
+    color: #ff4d88;
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+.auth-card input:focus {
+    border-color: #ff4d88;
+    box-shadow: 0 0 8px rgba(255, 77, 136, 0.4);
+}
+
+/* BUTTON */
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #ff4d88, #ff9966);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.auth-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.auth-card {
+    position: relative;
+    z-index: 1;
+}
+
+/* LINKS */
+.auth-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth-link a {
+    color: #ff4d88;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+/* ================= ROLE SELECT ================= */
+.role-box {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.role-box label {
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+
+
+.role-box select:focus {
+    border-color: #ff4d88;
+    box-shadow: 0 0 8px rgba(255, 77, 136, 0.4);
+}
+.auth-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+}
+
+.signup-link {
+    color: #ff5c8d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+/* ===== DASHBOARD ===== */
+/* ================= DASHBOARD HERO ================= */
+
+.dash-hero {
+    position: relative;
+    height: 60vh;
+    background: url("/static/images/dj.jpg") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dash-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.dash-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #fff;
+}
+
+.dash-hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.dash-hero-content h1 span {
+    color: #ff6ec7;
+}
+
+.dash-hero-content p {
+    font-size: 18px;
+    color: #e6ccff;
+}
+
+/* ================= DASHBOARD EVENTS ================= */
+
+.dash-events {
+    padding: 60px 8%;
+}
+
+.dash-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #ffb3ff;
+    text-align: center;
+}
+
+/* ================= GRID ================= */
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* ================= EVENT CARD ================= */
+
+.dash-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 25px;
+    color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dash-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 35px rgba(255, 110, 199, 0.4);
+}
+
+.dash-card h3 {
+    color: #ff6ec7;
+    margin-bottom: 10px;
+}
+
+.dash-card .desc {
+    font-size: 14px;
+    color: #e7d6ff;
+    margin-bottom: 15px;
+}
+
+.dash-meta span {
+    display: block;
+    font-size: 13px;
+    color: #ddd;
+    margin-bottom: 5px;
+}
+
+/* ================= BUTTON ================= */
+
+.dash-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff6ec7, #b983ff);
+    color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dash-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,110,199,0.8);
+}
+
+/* ================= BOOKED & SOLD ================= */
+
+.dash-btn.booked {
+    background: rgba(0, 255, 170, 0.25);
+    color: #aaffdd;
+    cursor: not-allowed;
+}
+
+.sold-out {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #ffb3b3;
+}
+
+
+/* ===== FORM ===== */
+.event-form input,
+.event-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+.event-form textarea {
+    resize: none;
+    height: 80px;
+}
+
+.event-form button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff4d6d, #ff7a18);
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.event-form button:hover {
+    opacity: 0.9;
+}
+
+/* ===== EVENTS ===== */
+.event-item {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.event-item h4 {
+    color: #ffd166;
+}
+
+.no-events {
+    opacity: 0.8;
+}
+
+/* ===== LOGOUT ===== */
+.logout-btn {
+    display: inline-block;
+    margin-top: 10px;
+    color: #ff4d6d;
+    text-decoration: none;
+}
+.auth-input,
+select.auth-input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    outline: none;
+}
+/* ================= FIX ROLE SELECT (FINAL) ================= */
+
+/* Make select look exactly like input */
+.auth-input,
+.auth-card select {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+    background-color: #fff;
+    color: #555;
+
+    /* remove browser default styling */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* Custom dropdown arrow */
+.auth-card select {
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%23999' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 18px;
+    cursor: pointer;
+}
+
+/* Focus effect */
+.auth-input:focus,
+.auth-card select:focus {
+    border-color: #ff4d88;
+    box-shadow: 0 0 8px rgba(255, 77, 136, 0.4);
+}
+/* ================= DASHBOARD BACKGROUND ================= */
+
+.dashboard-bg {
+    min-height: 100vh;
+    background: url("/static/images/hero.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.dashboard-overlay {
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.65);
+    padding-top: 40px;
+}
+
+/* Improve card readability on image */
+.card {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+/* Disabled booked button */
+.disabled-btn {
+    width: 100%;
+    padding: 12px;
+    background: gray;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    cursor: not-allowed;
+}
+
+/* Sold out text */
+.sold-out {
+    color: #ffb3b3;
+    font-weight: bold;
+}
+/* ================= PURPLE DASHBOARD BACKGROUND ================= */
+
+.dashboard-bg-purple {
+    min-height: 100vh;
+    background: url("/static/images/user.jpeg") no-repeat center top fixed;
+    background-size: cover;
+}
+
+/* Purple gradient overlay */
+.dashboard-purple-overlay {
+    min-height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        rgba(90, 24, 154, 0.75),
+        rgba(30, 10, 60, 0.9)
+    );
+    padding-top: 40px;
+}
+
+/* Glass effect cards */
+.glass {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+}
+
+.glass-inner {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    border-radius: 10px;
+}
+
+/* Improve headings */
+.card h3,
+.event-item h4 {
+    color: #ffb3ff;
+}
+
+/* Sold out */
+.sold-out {
+    color: #ffd6ff;
+    font-weight: bold;
+}
+
+/* Disabled button */
+.disabled-btn {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,0.3);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    cursor: not-allowed;
+}
+/* ================= HERO BACKGROUND ================= */
+
+.hero-bg {
+    min-height: 100vh;
+    background: url("/static/images/user.jpeg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.hero-overlay {
+    min-height: 100vh;
+    background: radial-gradient(
+        circle at top,
+        rgba(150, 70, 255, 0.75),
+        rgba(30, 5, 60, 0.95)
+    );
+    padding-bottom: 60px;
+}
+
+/* ================= HERO HEADER ================= */
+
+.hero-header {
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(180, 120, 255, 0.9);
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: #e5c9ff;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* ================= DASHBOARD WRAPPER ================= */
+
+.dashboard-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ================= GLASS CARDS ================= */
+
+.glass-card {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.section-title {
+    color: #ffb3ff;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+/* ================= EVENTS GRID ================= */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.event-card {
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.12),
+        rgba(255,255,255,0.03)
+    );
+    border-radius: 18px;
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(180,120,255,0.4);
+}
+
+.event-card h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.desc {
+    font-size: 14px;
+    color: #e7d6ff;
+    margin-bottom: 15px;
+}
+
+.event-meta span {
+    display: block;
+    font-size: 13px;
+    color: #d8c2ff;
+    margin-bottom: 5px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn.book {
+    background: linear-gradient(135deg, #9f5cff, #ff7ce5);
+    color: white;
+}
+
+.btn.book:hover {
+    box-shadow: 0 0 20px rgba(255,124,229,0.9);
+}
+
+.btn.booked {
+    background: rgba(0,255,170,0.25);
+    color: #aaffdd;
+    cursor: not-allowed;
+}
+
+.btn.sold {
+    background: rgba(255,80,80,0.3);
+    color: #ffcccc;
+    cursor: not-allowed;
+}
+
+/* ================= ACTION BAR ================= */
+
+.action-bar {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #8e44ff, #ff6bd6);
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.action-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(255,100,230,0.8);
+}
+
+.action-btn.logout {
+    background: linear-gradient(135deg, #ff4d4d, #ff8c8c);
+}
+
+
+/* ================= BUTTONS ================= */
+
+.neon-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 40px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.neon-btn.book {
+    background: linear-gradient(135deg, #ff6ec7, #b983ff);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255,110,199,0.6);
+}
+
+.neon-btn.book:hover {
+    box-shadow: 0 0 35px rgba(255,110,199,1);
+}
+
+.neon-btn.booked {
+    background: rgba(0, 255, 180, 0.25);
+    color: #9fffe3;
+}
+
+.neon-btn.sold {
+    background: rgba(255, 80, 80, 0.3);
+    color: #ffc2c2;
+}
+/* ================= CREATE EVENT PAGE ================= */
+
+.create-event-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        rgba(0,0,0,0.7),
+        rgba(0,0,0,0.7)
+    ), url("/static/images/dj.jpg") center/cover no-repeat;
+    padding: 40px;
+}
+
+.create-event-card {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    animation: fadeUp 0.8s ease;
+}
+
+.create-event-card h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #ff6ec7;
+    margin-bottom: 5px;
+}
+
+.create-event-card .subtitle {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.create-event-form .form-group {
+    margin-bottom: 18px;
+}
+
+.create-event-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.create-event-form input,
+.create-event-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.create-event-form input::placeholder,
+.create-event-form textarea::placeholder {
+    color: #ccc;
+}
+
+.create-event-form textarea {
+    resize: none;
+    height: 90px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.create-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff6ec7, #b983ff);
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.create-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255,110,199,0.5);
+}
+
+/* Animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ADMIN DASHBOARD ===== */
+
+.admin-dashboard {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    color: #fff;
+}
+
+/* Header */
+.admin-header {
+    margin-bottom: 25px;
+}
+
+.admin-header h2 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.admin-header p {
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* Action Card */
+.admin-actions {
+    margin-bottom: 30px;
+}
+
+.admin-action-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #7f5cff, #ff4ecd);
+    color: #fff;
+    text-decoration: none;
+    width: fit-content;
+    box-shadow: 0 20px 40px rgba(127,92,255,0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.admin-action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px rgba(127,92,255,0.6);
+}
+
+.admin-action-card .icon {
+    font-size: 30px;
+    background: rgba(255,255,255,0.2);
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-action-card strong {
+    font-size: 17px;
+    display: block;
+}
+
+.admin-action-card small {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* Card */
+.admin-card {
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.admin-card h3 {
+    margin-bottom: 16px;
+}
+
+/* Table */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: rgba(255,255,255,0.08);
+}
+
+.admin-table tr {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* Status */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status.approved {
+    background: rgba(0,255,153,0.15);
+    color: #00ff99;
+}
+
+.status.rejected {
+    background: rgba(255,77,77,0.15);
+    color: #ff4d4d;
+}
+
+.status.pending {
+    background: rgba(255,170,0,0.15);
+    color: #ffaa00;
+}
+
+/* Buttons */
+.btn {
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    text-decoration: none;
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+.btn.approve {
+    background: rgba(0,255,153,0.15);
+    color: #00ff99;
+}
+
+.btn.reject {
+    background: rgba(255,77,77,0.15);
+    color: #ff4d4d;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.dash {
+    opacity: 0.6;
+}
+/* ===== MANAGE USERS PAGE ===== */
+
+.role-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.role-badge.user {
+    background: rgba(0, 255, 204, 0.15);
+    color: #00ffcc;
+}
+
+.role-badge.organizer {
+    background: rgba(127, 92, 255, 0.18);
+    color: #a48bff;
+}
+
+.role-badge.admin {
+    background: rgba(255, 77, 77, 0.18);
+    color: #ff4d4d;
+}
+
+/* Role Form */
+.role-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.role-form select {
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    outline: none;
+}
+
+/* Buttons */
+.btn.update {
+    background: linear-gradient(135deg, #00ffcc, #00cc99);
+    color: #000;
+    border: none;
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn.delete {
+    background: rgba(255,77,77,0.15);
+    color: #ff4d4d;
+    padding: 6px 14px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn.update:hover,
+.btn.delete:hover {
+    opacity: 0.85;
+}
+
+/* Back Button */
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Small dash */
+.dash {
+    opacity: 0.6;
+}
+
